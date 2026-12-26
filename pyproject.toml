@@ -1,0 +1,23 @@
+[project]
+name = "universal-digger"
+version = "1.1.0"
+requires-python = ">=3.11"
+dependencies = ["playwright>=1.45", "requests>=2.31", "yt-dlp"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+universal-digger = "digger.app:main"
+
+[tool.setuptools.packages.find]
+include = ["digger*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
